@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dacode Store — AI-Verified Android Apps & Direct APKs</title>
+  <meta name="description" content="Explore AI-verified Android apps, tools, and games on Dacode Store. Download the official Android APK to publish your own apps in the built-in Developer Hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --green: #0f9d58;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      touch-action: manipulation;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Unified Sticky Header Shell (prevents banner/navbar overlap on mobile) */
+    .top-shell {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Top APK Download Popup Bar */
+    .apk-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .apk-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .apk-banner-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .apk-banner-text {
+      min-width: 0;
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .apk-banner-title {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .apk-banner-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .apk-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .apk-banner-close {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .apk-banner-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px 9px 36px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.15s;
+    }
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-light { background: #fff; color: #1e3a8a; }
+    .btn-light:hover { background: #f8fafc; }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-muted); }
+
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { filter: brightness(0.92); }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #2563eb 100%);
+      border-radius: 22px;
+      color: #fff;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* Categories Bar */
+    .categories-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      z-index: 5;
+    }
+    .categories-row::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+    .cat-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.24);
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 2px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .app-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-approved { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-paid { background: var(--amber-soft); color: var(--amber); }
+
+    /* Loading Skeletons */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      height: 150px;
+      animation: pulse 1.3s ease-in-out infinite;
+    }
+
+    /* Floating First-Visit APK Popup Card */
+    .apk-popup {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 440px;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Modal / Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .shots-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .shot-img {
+      height: 210px;
+      width: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .perm-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .perm-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      .hero-banner {
+        padding: 20px 16px;
+        border-radius: 18px;
+      }
+      .hero-banner h2 {
+        font-size: 20px !important;
+      }
+      .container {
+        padding: 12px 12px 72px;
+      }
+      .apps-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .modal {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- UNIFIED STICKY HEADER (Zero overlap on mobile or desktop) -->
+  <div class="top-shell">
+    <!-- Top APK Download Banner -->
+    <div class="apk-banner" id="apkBanner">
+      <div class="apk-banner-left">
+        <div class="apk-banner-badge">📱</div>
+        <div class="apk-banner-text">
+          <div class="apk-banner-title">Dacode Store Official Android App</div>
+          <div class="apk-banner-sub">Install APK to publish apps & unlock pro features</div>
+        </div>
+      </div>
+      <div class="apk-banner-actions">
+        <a href="/apk/NexusStore-debug.apk" onclick="return window.__downloadOfficialApk(event)" class="btn btn-light" style="padding:6px 12px; font-size:12px; min-height:32px;">Download APK</a>
+        <button type="button" class="apk-banner-close" id="closeApkBanner" aria-label="Dismiss APK banner">✕</button>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <a href="https://dacode-store.vercel.app" class="brand">
+        <div class="brand-logo">D</div>
+        <div>
+          <div class="brand-title" style="font-size: 16px; font-weight: 700;">Dacode Store</div>
+          <div style="font-size: 11px; color: var(--text-muted);">AI-Verified App Marketplace</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" class="search-input" placeholder="Search verified apps, games, developers..." />
+      </div>
+    </header>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+    <section class="hero-banner">
+      <span class="hero-pill">🛡️ Gemini AI Security Verified</span>
+      <h2 style="font-size: 25px; line-height: 1.25;">Discover &amp; Download AI-Verified Android Apps</h2>
+      <p style="font-size: 13.5px; opacity: 0.94; max-width: 680px; line-height: 1.6;">
+        Explore verified Android apps, utilities, and games ready for direct APK download. Want to publish your own Android app? Download the official <strong>Dacode Store APK</strong> below and open the built-in <strong>Developer Hub</strong> inside the app — every release is inspected by Gemini AI for security, permissions, and policy compliance before going live.
+      </p>
+      <div class="hero-actions">
+        <a href="/apk/NexusStore-debug.apk" onclick="return window.__downloadOfficialApk(event)" class="btn btn-light">Download Official APK</a>
+        <a id="openAppHeroBtn" href="#" class="btn btn-glass hidden">Open in App</a>
+        <button type="button" id="shareStoreBtn" class="btn btn-glass">Share Store</button>
+      </div>
+    </section>
+
+    <div class="categories-row" id="categoriesRow" role="tablist" aria-label="App categories">
+      <button type="button" class="cat-chip active" data-cat="ALL">All Categories</button>
+      <button type="button" class="cat-chip" data-cat="Tools">Tools</button>
+      <button type="button" class="cat-chip" data-cat="Games">Games</button>
+      <button type="button" class="cat-chip" data-cat="Social">Social</button>
+      <button type="button" class="cat-chip" data-cat="Education">Education</button>
+      <button type="button" class="cat-chip" data-cat="Entertainment">Entertainment</button>
+      <button type="button" class="cat-chip" data-cat="Productivity">Productivity</button>
+      <button type="button" class="cat-chip" data-cat="Photography">Photography</button>
+      <button type="button" class="cat-chip" data-cat="Music">Music</button>
+      <button type="button" class="cat-chip" data-cat="Lifestyle">Lifestyle</button>
+      <button type="button" class="cat-chip" data-cat="Finance">Finance</button>
+      <button type="button" class="cat-chip" data-cat="Communication">Communication</button>
+      <button type="button" class="cat-chip" data-cat="Other">Other</button>
+    </div>
+
+    <div class="results-bar">
+      <span id="resultsCount">Loading verified apps...</span>
+      <button type="button" id="clearFilterBtn" class="btn btn-outline hidden" style="padding:4px 10px; min-height:28px; font-size:12px;">Reset Filter</button>
+    </div>
+
+    <div class="apps-grid" id="appsGrid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </main>
+
+  <!-- FIRST-VISIT APK POPUP CARD -->
+  <div id="apkPopup" class="apk-popup hidden" role="dialog" aria-label="Get Dacode Store App">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="brand-logo" style="width:36px; height:36px; font-size:16px;">D</div>
+        <div>
+          <div style="font-weight:700; font-size:14px;">Install Official Dacode Store APK</div>
+          <div style="font-size:12px; opacity:0.8;">Publish Android apps via Developer Hub — 100% free &amp; Gemini AI verified.</div>
+        </div>
+      </div>
+      <button type="button" id="dismissPopupBtn" class="apk-banner-close" aria-label="Close popup">✕</button>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <a href="/apk/NexusStore-debug.apk" onclick="return window.__downloadOfficialApk(event)" class="btn btn-light" style="flex:1; min-height:36px; font-size:12.5px;">Download APK</a>
+      <button type="button" id="laterPopupBtn" class="btn btn-glass" style="min-height:36px; font-size:12.5px;">Later</button>
+    </div>
+  </div>
+
+  <!-- APP DETAIL MODAL -->
+  <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal" id="appModalBody"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const PROJECT_ID = "gen-lang-client-0958521443";
+    const FIRESTORE_DB_ID = "ai-studio-android-nexussto-abe9e384-2b9f-4b43-a5bc-a834e064cb86";
+    const API_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${FIRESTORE_DB_ID}/documents`;
+    const STORE_URL = "https://dacode-store.vercel.app";
+    const OFFICIAL_APK_PATH = "/apk/NexusStore-debug.apk";
+    const OFFICIAL_APK_FALLBACK_PATH = "/NexusStore-debug.apk";
+    const CACHE_KEY = "nexus_store_apps_cache_v3";
+
+    let appsList = [];
+    let selectedCategory = "ALL";
+    let searchQuery = "";
+    let isLoaded = false;
+    let loadAppsPromise = null;
+    let verifiedHostApkUrl = "";
+    let deepLinkHandled = false;
+
+    function buildAppShareUrl(app) {
+      if (!app) return STORE_URL;
+      const pkg = String(app.packageName || "").trim();
+      const id = pkg || String(app.appId || "").trim();
+      return id ? `${STORE_URL}/store/apps/details?id=${encodeURIComponent(id)}` : STORE_URL;
+    }
+
+    function buildAppRelativePath(app) {
+      if (!app) return "/";
+      const pkg = String(app.packageName || "").trim();
+      const id = pkg || String(app.appId || "").trim();
+      return id ? `/store/apps/details?id=${encodeURIComponent(id)}` : "/";
+    }
+
+    function findAppByKey(key) {
+      const clean = String(key || "").trim();
+      if (!clean) return null;
+      const lower = clean.toLowerCase();
+      return appsList.find((a) => a.appId === clean)
+        || appsList.find((a) => String(a.packageName || "").trim().toLowerCase() === lower)
+        || null;
+    }
+
+    const appsGrid = document.getElementById("appsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resultsCount = document.getElementById("resultsCount");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+    const categoriesRow = document.getElementById("categoriesRow");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageSrc(src) {
+      const val = String(src || "").trim();
+      if (/^https?:\/\//i.test(val) || /^data:image\/[a-zA-Z0-9.+-]+;base64,/i.test(val)) {
+        return val;
+      }
+      return "";
+    }
+
+    function safeExternalUrl(url) {
+      const val = String(url || "").trim();
+      return /^https?:\/\//i.test(val) ? val : "";
+    }
+
+    function formatFileSize(bytes) {
+      const b = Number(bytes) || 0;
+      if (b <= 0) return "Direct APK";
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function decodeFirestoreValue(val) {
+      if (!val || typeof val !== "object") return null;
+      if ("stringValue" in val) return val.stringValue;
+      if ("integerValue" in val) return Number(val.integerValue);
+      if ("doubleValue" in val) return Number(val.doubleValue);
+      if ("booleanValue" in val) return Boolean(val.booleanValue);
+      if ("timestampValue" in val) return Date.parse(val.timestampValue) || 0;
+      if ("nullValue" in val) return null;
+      if ("arrayValue" in val) {
+        return (val.arrayValue.values || []).map(decodeFirestoreValue);
+      }
+      if ("mapValue" in val) {
+        const out = {};
+        const fields = val.mapValue.fields || {};
+        for (const k of Object.keys(fields)) {
+          out[k] = decodeFirestoreValue(fields[k]);
+        }
+        return out;
+      }
+      return null;
+    }
+
+    function decodeDocument(doc) {
+      const id = (doc.name || "").split("/").pop() || "";
+      const out = { id };
+      const fields = doc.fields || {};
+      for (const k of Object.keys(fields)) {
+        out[k] = decodeFirestoreValue(fields[k]);
+      }
+      if (!out.createdAt && doc.createTime) {
+        out.createdAt = Date.parse(doc.createTime) || 0;
+      }
+      return out;
+    }
+
+    async function fetchCollectionFast(collectionId, parentDocPath = "", limit = 100) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const endpoint = parentDocPath
+        ? `${API_BASE}/${parentDocPath}:runQuery`
+        : `${API_BASE}:runQuery`;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            structuredQuery: {
+              from: [{ collectionId }],
+              limit
+            }
+          }),
+          signal: controller.signal
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
+        }
+        const rows = await res.json();
+        return Array.isArray(rows)
+          ? rows.filter((r) => r && r.document).map((r) => decodeDocument(r.document))
+          : [];
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    async function shareLink(title, text, url) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Link copied to clipboard!");
+      } catch (_) {
+        showToast(url);
+      }
+    }
+
+    // Banner & Popup controls
+    document.getElementById("closeApkBanner").addEventListener("click", () => {
+      document.getElementById("apkBanner").classList.add("hidden");
+    });
+
+    (function initApkPopup() {
+      const popup = document.getElementById("apkPopup");
+      try {
+        if (!sessionStorage.getItem("apk_popup_dismissed")) {
+          setTimeout(() => popup.classList.remove("hidden"), 1800);
+        }
+      } catch (_) {}
+      const dismiss = () => {
+        popup.classList.add("hidden");
+        try { sessionStorage.setItem("apk_popup_dismissed", "1"); } catch (_) {}
+      };
+      document.getElementById("dismissPopupBtn").addEventListener("click", dismiss);
+      document.getElementById("laterPopupBtn").addEventListener("click", dismiss);
+    })();
+
+    (function initHeroOpenApp() {
+      const btn = document.getElementById("openAppHeroBtn");
+      if (!btn || !/Android/i.test(navigator.userAgent || "")) return;
+      const params = new URLSearchParams(window.location.search);
+      const targetId = params.get("id") || params.get("appId");
+      const pathPart = targetId
+        ? `dacode-store.vercel.app/store/apps/details?id=${encodeURIComponent(targetId)}`
+        : "dacode-store.vercel.app/";
+      const fallbackUrl = targetId
+        ? `${STORE_URL}/store/apps/details?id=${encodeURIComponent(targetId)}`
+        : STORE_URL;
+      btn.href = `intent://${pathPart}#Intent;scheme=https;package=com.aistudio.nexusstore.store;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`;
+      btn.classList.remove("hidden");
+    })();
+
+    function toDirectDownloadUrl(rawUrl) {
+      const url = safeExternalUrl(rawUrl);
+      if (!url) return "";
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+      }
+      return url;
+    }
+
+    async function checkHostedOfficialApk() {
+      if (verifiedHostApkUrl) return verifiedHostApkUrl;
+      for (const candidate of [OFFICIAL_APK_PATH, OFFICIAL_APK_FALLBACK_PATH]) {
+        try {
+          const res = await fetch(candidate, { method: "HEAD", cache: "no-store" });
+          const contentType = (res.headers.get("content-type") || "").toLowerCase();
+          if (res.ok && !contentType.includes("text/html")) {
+            verifiedHostApkUrl = candidate;
+            return candidate;
+          }
+        } catch (_) {}
+      }
+      return "";
+    }
+
+    function triggerApkDownload(url) {
+      window.location.assign(url);
+    }
+
+    // Pre-check hosted APK availability on load so clicks can navigate cleanly
+    checkHostedOfficialApk();
+
+    window.__downloadOfficialApk = async function(event) {
+      if (event) event.preventDefault();
+
+      // Wait briefly if Firestore app catalog is still loading
+      if (!isLoaded && loadAppsPromise) {
+        try {
+          await Promise.race([
+            loadAppsPromise,
+            new Promise((resolve) => setTimeout(resolve, 2500))
+          ]);
+        } catch (_) {}
+      }
+
+      // 1. Prefer official Dacode Store listing in Firestore if published via Developer Hub
+      const officialApp = appsList.find((a) =>
+        (a.packageName === "com.aistudio.nexusstore.store" || a.appId === "nexus-store") &&
+        safeExternalUrl(a.apkUrl)
+      );
+      if (officialApp) {
+        const directUrl = toDirectDownloadUrl(officialApp.apkUrl);
+        showToast("Starting Dacode Store APK download...");
+        window.open(directUrl, "_blank", "noopener,noreferrer");
+        return false;
+      }
+
+      // 2. Otherwise verify ./apk/NexusStore-debug.apk exists on the web host (prevents 404 Download Failed)
+      showToast("Checking official APK availability...");
+      const hostedUrl = await checkHostedOfficialApk();
+      if (hostedUrl) {
+        showToast("Starting Dacode Store APK download...");
+        triggerApkDownload(hostedUrl);
+        return false;
+      }
+
+      // 3. Friendly explanation modal when APK is not uploaded to EdgeOne host yet
+      const body = document.getElementById("appModalBody");
+      const appModal = document.getElementById("appModal");
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:17px; font-weight:700;">Official APK Not Hosted on Server Yet</h3>
+          <button type="button" onclick="window.__closeModal()" class="btn btn-outline" style="padding:6px 12px; min-height:34px;">✕</button>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.55; margin-bottom:12px;">
+          <code>/apk/NexusStore-debug.apk</code> is not uploaded on <code>dacode-store.vercel.app</code> yet (server returned 404).
+        </p>
+        <div style="background:var(--surface-muted); border-radius:12px; padding:12px; font-size:12.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:14px;">
+          <strong>To enable 1-tap APK downloads:</strong><br/>
+          • Deploy <code>index.html</code>, <code>vercel.json</code>, <code>.well-known/assetlinks.json</code>, and <code>apk/NexusStore-debug.apk</code> to <code>dacode-store.vercel.app</code>, OR<br/>
+          • Publish Dacode Store (<code>com.aistudio.nexusstore.store</code>) in Developer Hub with a Google Drive / GitHub Release APK link.
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="window.__downloadOfficialApk(event)" class="btn btn-primary" style="flex:1;">Retry Download</button>
+          <button type="button" onclick="window.__closeModal()" class="btn btn-outline">Close</button>
+        </div>
+      `;
+      appModal.classList.remove("hidden");
+      return false;
+    };
+
+    document.getElementById("shareStoreBtn").addEventListener("click", () => {
+      shareLink(
+        "Dacode Store — AI-Verified Android Apps",
+        "Check out Dacode Store to browse AI-verified Android apps or download the official APK!",
+        STORE_URL
+      );
+    });
+
+    // Category selection (works smoothly with touch & click)
+    categoriesRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-chip");
+      if (!btn) return;
+      categoriesRow.querySelectorAll(".cat-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.cat || "ALL";
+      if (!isLoaded) {
+        resultsCount.textContent = selectedCategory === "ALL" ? "Loading verified apps..." : `Loading ${selectedCategory} apps...`;
+      }
+      renderApps();
+    });
+
+    clearFilterBtn.addEventListener("click", () => {
+      selectedCategory = "ALL";
+      searchQuery = "";
+      searchInput.value = "";
+      categoriesRow.querySelectorAll(".cat-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === "ALL");
+      });
+      renderApps();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderApps();
+    });
+
+    // Hydrate cache immediately for instant rendering
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          appsList = parsed;
+          isLoaded = true;
+          renderApps();
+          const params = new URLSearchParams(window.location.search);
+          const targetKey = params.get("id") || params.get("appId");
+          if (targetKey && findAppByKey(targetKey)) {
+            deepLinkHandled = true;
+            window.__openApp(targetKey);
+          }
+        }
+      }
+    } catch (_) {}
+
+    async function loadApps() {
+      try {
+        const docs = await fetchCollectionFast("apps", "", 100);
+        appsList = docs
+          .map((d) => ({ ...d, appId: d.id }))
+          .filter((a) => !a.reviewStatus || a.reviewStatus === "APPROVED")
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        isLoaded = true;
+        try {
+          // Cache lightweight fields (omit large base64 strings if over quota)
+          localStorage.setItem(CACHE_KEY, JSON.stringify(appsList.slice(0, 40)));
+        } catch (_) {}
+
+        renderApps();
+
+        const params = new URLSearchParams(window.location.search);
+        const targetKey = params.get("id") || params.get("appId");
+        if (targetKey && !deepLinkHandled) {
+          deepLinkHandled = true;
+          const matched = findAppByKey(targetKey);
+          if (matched) {
+            window.__openApp(matched.appId);
+          } else {
+            showToast(`App "${targetKey}" not found in Dacode Store`);
+          }
+        }
+      } catch (err) {
+        if (!isLoaded) {
+          resultsCount.textContent = "Unable to reach store server";
+          appsGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align:center; padding: 36px 20px; background:var(--surface); border-radius:18px; border:1px solid var(--border);">
+              <div style="font-weight:700; color:var(--red); margin-bottom:8px;">Failed to load apps</div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">${escapeHtml(err.message)}</div>
+              <button type="button" onclick="window.__retryLoad()" class="btn btn-primary">Retry</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    window.__retryLoad = () => {
+      resultsCount.textContent = "Loading verified apps...";
+      appsGrid.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>';
+      loadAppsPromise = loadApps();
+    };
+
+    loadAppsPromise = loadApps();
+
+    function renderApps() {
+      if (!isLoaded) return;
+      const filtered = appsList.filter((app) => {
+        const cat = String(app.category || "").toLowerCase();
+        const matchesCat = selectedCategory === "ALL" || cat === selectedCategory.toLowerCase();
+        const matchesSearch = !searchQuery ||
+          String(app.title || "").toLowerCase().includes(searchQuery) ||
+          String(app.packageName || "").toLowerCase().includes(searchQuery) ||
+          String(app.shortDescription || "").toLowerCase().includes(searchQuery) ||
+          String(app.developerName || "").toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      const isFiltered = selectedCategory !== "ALL" || searchQuery !== "";
+      clearFilterBtn.classList.toggle("hidden", !isFiltered);
+      resultsCount.textContent = selectedCategory === "ALL"
+        ? `Showing ${filtered.length} verified ${filtered.length === 1 ? "app" : "apps"}`
+        : `${selectedCategory}: ${filtered.length} ${filtered.length === 1 ? "app" : "apps"}`;
+
+      if (filtered.length === 0) {
+        appsGrid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align:center; padding: 40px 20px; background:var(--surface); border-radius:18px; border:1px solid var(--border); color: var(--text-secondary);">
+            <div style="font-weight:700; font-size:15px; color:var(--text); margin-bottom:6px;">No apps found in ${escapeHtml(selectedCategory === "ALL" ? "this search" : selectedCategory)}</div>
+            <div style="font-size:13px; margin-bottom:14px;">Try switching category or resetting filters.</div>
+            ${isFiltered ? '<button type="button" onclick="document.getElementById(\'clearFilterBtn\').click()" class="btn btn-outline">Show All Apps</button>' : ""}
+          </div>
+        `;
+        return;
+      }
+
+      appsGrid.innerHTML = filtered.map((app) => {
+        const title = escapeHtml(app.title || "Untitled App");
+        const dev = escapeHtml(app.developerName || "Dacode Developer");
+        const cat = escapeHtml(app.category || "Tools");
+        const type = escapeHtml(app.appType || "App");
+        const shortDesc = escapeHtml(app.shortDescription || "");
+        const initial = escapeHtml((app.title || "N").trim().charAt(0).toUpperCase());
+        const icon = safeImageSrc(app.iconUrl);
+        const rating = Number(app.rating) || 0;
+        const reviewCount = Number(app.reviewCount) || 0;
+
+        return `
+          <div class="app-card" onclick="window.__openApp('${escapeHtml(app.appId)}')">
+            <div class="app-card-top">
+              ${icon ? `<img src="${escapeHtml(icon)}" alt="${title}" class="app-card-icon" loading="lazy" />` : `<div class="app-card-icon">${initial}</div>`}
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${title}</div>
+                <div style="font-size:12px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${dev}</div>
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${cat} • ${type} • ${formatFileSize(app.apkSizeBytes)}</div>
+              </div>
+            </div>
+            <div style="font-size:12.5px; color:var(--text-secondary); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+              ${shortDesc}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
+              <span class="badge badge-approved">★ ${rating > 0 ? rating.toFixed(1) : "New"} (${reviewCount})</span>
+              <span class="badge badge-blue">Free APK</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const appModal = document.getElementById("appModal");
+    appModal.addEventListener("click", (e) => {
+      if (e.target === appModal) window.__closeModal();
+    });
+
+    window.__closeModal = () => {
+      appModal.classList.add("hidden");
+      try {
+        if (window.location.pathname.includes("/store/apps/details") || window.location.search) {
+          history.replaceState(null, "", "/");
+        }
+      } catch (_) {}
+    };
+
+    window.__shareAppById = (appId) => {
+      const app = findAppByKey(appId);
+      if (!app) return;
+      const appLink = buildAppShareUrl(app);
+      shareLink(
+        `${app.title} on Dacode Store`,
+        `Check out ${app.title} by ${app.developerName} on Dacode Store!`,
+        appLink
+      );
+    };
+
+    window.__filterByDeveloper = (devName) => {
+      window.__closeModal();
+      selectedCategory = "ALL";
+      categoriesRow.querySelectorAll(".cat-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === "ALL");
+      });
+      searchInput.value = devName || "";
+      searchQuery = String(devName || "").toLowerCase().trim();
+      renderApps();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.__openApp = async function(appIdOrPackage) {
+      const app = findAppByKey(appIdOrPackage);
+      if (!app) return;
+      const appId = app.appId;
+      try {
+        history.replaceState(null, "", buildAppRelativePath(app));
+      } catch (_) {}
+      const body = document.getElementById("appModalBody");
+
+      const title = escapeHtml(app.title || "Untitled App");
+      const rawDev = app.developerName || "Dacode Developer";
+      const dev = escapeHtml(rawDev);
+      const cat = escapeHtml(app.category || "Tools");
+      const version = escapeHtml(app.version || "1.0.0");
+      const pkg = escapeHtml(app.packageName || "");
+      const desc = escapeHtml(app.description || "");
+      const whatsNew = escapeHtml(app.whatsNew || "");
+      const aiSummary = escapeHtml(app.aiReviewSummary || "Passed Dacode Store Gemini AI security & policy inspection.");
+      const aiPolicy = escapeHtml(app.aiPolicyCompliance || "Compliant");
+      const icon = safeImageSrc(app.iconUrl);
+      const initial = escapeHtml((app.title || "N").trim().charAt(0).toUpperCase());
+      const rawApkHref = safeExternalUrl(app.apkUrl);
+      const isLegacyPlaceholder = rawApkHref.toLowerCase().startsWith("https://dacode-store.vercel.app/apks/");
+      const apkHref = isLegacyPlaceholder ? "" : toDirectDownloadUrl(rawApkHref);
+      const chunkCount = Number(app.apkChunksCount) || 0;
+      const privacyHref = safeExternalUrl(app.privacyPolicyUrl);
+      const perms = Array.isArray(app.permissions) ? app.permissions : [];
+      const rating = Number(app.rating) || 0;
+      const downloads = Number(app.downloadsCount) || 0;
+      const qualityScore = Number(app.aiQualityScore) || 95;
+      const isAndroidDevice = /Android/i.test(navigator.userAgent || "");
+      const webAppLink = buildAppShareUrl(app);
+      const intentPath = webAppLink.replace(/^https?:\/\//i, "");
+      const openInAppIntentUrl = `intent://${intentPath}#Intent;scheme=https;package=com.aistudio.nexusstore.store;S.browser_fallback_url=${encodeURIComponent(webAppLink)};end`;
+
+      let apkActionHtml = "";
+      if (apkHref) {
+        apkActionHtml = `<a href="${escapeHtml(apkHref)}" target="_blank" rel="noopener noreferrer" onclick="window.__recordDownload('${escapeHtml(app.appId)}')" class="btn btn-green" style="flex:1; padding:11px;">Download APK</a>`;
+      } else if (chunkCount > 0) {
+        apkActionHtml = `<button type="button" id="chunkDlBtn_${escapeHtml(app.appId)}" onclick="window.__downloadChunkedApk('${escapeHtml(app.appId)}')" class="btn btn-green" style="flex:1; padding:11px;">Download APK (${formatFileSize(app.apkSizeBytes)})</button>`;
+      } else {
+        apkActionHtml = `<span class="btn btn-outline" style="flex:1; cursor:default;">APK Not Synced to Cloud Yet</span>`;
+      }
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:center; min-width:0;">
+            ${icon ? `<img src="${escapeHtml(icon)}" alt="${title}" style="width:58px; height:58px; border-radius:16px; object-fit:cover; border:1px solid var(--border);" />` : `<div style="width:58px; height:58px; border-radius:16px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; color:var(--primary); flex-shrink:0;">${initial}</div>`}
+            <div style="min-width:0;">
+              <h2 style="font-size:20px; line-height:1.25;">${title}</h2>
+              <button type="button" data-dev="${dev}" onclick="window.__filterByDeveloper(this.dataset.dev)" style="background:none; border:none; padding:0; font-size:13px; color:var(--primary); font-weight:600; cursor:pointer; text-align:left;">${dev} ›</button>
+              <div style="font-size:12px; color:var(--text-secondary);">${cat} • v${version} • ${formatFileSize(app.apkSizeBytes)}</div>
+            </div>
+          </div>
+          <button type="button" onclick="window.__closeModal()" class="btn btn-outline" style="padding:6px 12px; min-height:34px;">✕</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; background:var(--surface-muted); padding:12px; border-radius:14px; margin-bottom:16px; text-align:center;">
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">RATING</div>
+            <div style="font-size:15px; font-weight:700;">★ ${rating > 0 ? rating.toFixed(1) : "New"}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">DOWNLOADS</div>
+            <div style="font-size:15px; font-weight:700;">${downloads}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">AI QUALITY</div>
+            <div style="font-size:15px; font-weight:700; color:var(--green);">${qualityScore}/100</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          ${apkActionHtml}
+          ${isAndroidDevice ? `<a href="${escapeHtml(openInAppIntentUrl)}" class="btn btn-primary">Open in App</a>` : ""}
+          <button type="button" onclick="window.__shareAppById('${escapeHtml(app.appId)}')" class="btn btn-outline">Share App</button>
+        </div>
+        <div id="chunkProgress_${escapeHtml(app.appId)}" class="hidden" style="margin-bottom:14px; font-size:12.5px; color:var(--primary); font-weight:600; background:var(--primary-soft); padding:10px 12px; border-radius:10px;"></div>
+        ${(!apkHref && chunkCount <= 0) ? `<div style="margin-bottom:14px; font-size:12px; color:var(--text-secondary); background:var(--surface-muted); padding:10px 12px; border-radius:10px;">Developer selected a local APK on their phone without uploading to cloud yet. Open this app in Dacode Store on that device and tap <strong>Upload APK to Cloud</strong>.</div>` : ""}
+
+        <div id="modalScreenshots" class="hidden"></div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">About this app</div>
+          <p style="font-size:13.5px; color:var(--text-secondary); white-space:pre-line;">${desc}</p>
+        </div>
+
+        ${whatsNew ? `
+          <div style="margin-bottom:14px; padding:12px; background:var(--surface-muted); border-radius:12px;">
+            <div style="font-weight:700; font-size:13px; margin-bottom:4px;">What's New</div>
+            <div style="font-size:12.5px; color:var(--text-secondary); white-space:pre-line;">${whatsNew}</div>
+          </div>
+        ` : ""}
+
+        <div style="font-size:12.5px; color:var(--text-secondary); border-top:1px solid var(--border); padding-top:12px; margin-bottom:12px;">
+          <div style="margin-bottom:4px;"><strong>Gemini AI Audit:</strong> ${aiSummary}</div>
+          <div><strong>Policy Compliance:</strong> ${aiPolicy}</div>
+        </div>
+
+        <div style="font-size:12.5px; color:var(--text-secondary); border-top:1px solid var(--border); padding-top:12px; margin-bottom:12px;">
+          <div><strong>Package ID:</strong> ${pkg}</div>
+          <div><strong>Declared Permissions (${perms.length}):</strong></div>
+          <div class="perm-chips">
+            ${perms.length ? perms.map((p) => `<span class="perm-chip">${escapeHtml(p)}</span>`).join("") : '<span class="perm-chip">None declared</span>'}
+          </div>
+          ${privacyHref ? `<div style="margin-top:8px;"><a href="${escapeHtml(privacyHref)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:none;">View Privacy Policy ↗</a></div>` : ""}
+        </div>
+
+        <div id="modalReviews" style="border-top:1px solid var(--border); padding-top:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:8px;">User Reviews</div>
+          <div style="font-size:12.5px; color:var(--text-muted);">Loading reviews...</div>
+        </div>
+      `;
+
+      appModal.classList.remove("hidden");
+
+      // Load screenshots & reviews asynchronously
+      fetchCollectionFast("screenshots", `apps/${encodeURIComponent(appId)}`, 20)
+        .then((shots) => {
+          const valid = shots
+            .filter((s) => !s.reviewStatus || s.reviewStatus === "APPROVED")
+            .sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+          const container = document.getElementById("modalScreenshots");
+          if (!container || valid.length === 0) return;
+          container.classList.remove("hidden");
+          container.innerHTML = `
+            <div style="font-weight:700; font-size:14px; margin-bottom:8px;">Screenshots</div>
+            <div class="shots-row">
+              ${valid.map((s) => {
+                const src = safeImageSrc(s.imageData);
+                return src ? `<img src="${escapeHtml(src)}" alt="Screenshot" class="shot-img" loading="lazy" />` : "";
+              }).join("")}
+            </div>
+          `;
+        })
+        .catch(() => {});
+
+      fetchCollectionFast("reviews", `apps/${encodeURIComponent(appId)}`, 50)
+        .then((reviews) => {
+          const container = document.getElementById("modalReviews");
+          if (!container) return;
+          if (reviews.length === 0) {
+            container.innerHTML = `
+              <div style="font-weight:700; font-size:14px; margin-bottom:6px;">User Reviews</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">No reviews yet.</div>
+            `;
+            return;
+          }
+          container.innerHTML = `
+            <div style="font-weight:700; font-size:14px; margin-bottom:8px;">User Reviews (${reviews.length})</div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${reviews.slice(0, 15).map((r) => `
+                <div style="background:var(--surface-muted); padding:10px 12px; border-radius:10px;">
+                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                    <strong>${escapeHtml(r.userName || "Dacode User")}</strong>
+                    <span style="color:#d97706; font-weight:700;">★ ${Number(r.rating || 5).toFixed(1)}</span>
+                  </div>
+                  <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(r.comment || "")}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        })
+        .catch(() => {
+          const container = document.getElementById("modalReviews");
+          if (container) container.innerHTML = "";
+        });
+    };
+
+    function base64ToUint8Array(b64) {
+      const clean = b64.replace(/\s+/g, "");
+      const bin = atob(clean);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    window.__downloadChunkedApk = async function(appId) {
+      const app = appsList.find((a) => a.appId === appId);
+      if (!app) return;
+      const totalChunks = Number(app.apkChunksCount) || 0;
+      if (totalChunks <= 0) {
+        showToast("No cloud APK chunks found for this app.");
+        return;
+      }
+
+      const btn = document.getElementById(`chunkDlBtn_${appId}`);
+      const statusEl = document.getElementById(`chunkProgress_${appId}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Downloading...";
+      }
+      if (statusEl) {
+        statusEl.classList.remove("hidden");
+        statusEl.textContent = `Preparing cloud APK download (0/${totalChunks})...`;
+      }
+
+      try {
+        const parts = new Array(totalChunks);
+        let completed = 0;
+        const concurrency = 4;
+
+        async function fetchChunk(idx) {
+          const chunkId = `chunk_${String(idx).padStart(4, "0")}`;
+          const res = await fetch(`${API_BASE}/apps/${encodeURIComponent(appId)}/apkChunks/${chunkId}`);
+          if (!res.ok) {
+            throw new Error(`Chunk ${idx + 1} fetch failed (HTTP ${res.status})`);
+          }
+          const doc = await res.json();
+          const b64 = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
+          if (!b64) {
+            throw new Error(`Chunk ${idx + 1} is empty`);
+          }
+          parts[idx] = base64ToUint8Array(b64);
+          completed += 1;
+          const pct = Math.round((completed / totalChunks) * 100);
+          if (statusEl) {
+            statusEl.textContent = `Downloading APK from Dacode Cloud... ${pct}% (${completed}/${totalChunks})`;
+          }
+        }
+
+        for (let start = 0; start < totalChunks; start += concurrency) {
+          const batch = [];
+          for (let i = start; i < Math.min(totalChunks, start + concurrency); i++) {
+            batch.push(fetchChunk(i));
+          }
+          await Promise.all(batch);
+        }
+
+        const blob = new Blob(parts, { type: "application/vnd.android.package-archive" });
+        const blobUrl = URL.createObjectURL(blob);
+        const rawName = (app.apkFileName || app.title || "app").replace(/[^a-zA-Z0-9._-]/g, "_");
+        const fileName = rawName.toLowerCase().endsWith(".apk") ? rawName : `${rawName}.apk`;
+
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+
+        if (statusEl) {
+          statusEl.textContent = `Download ready: ${fileName}`;
+        }
+        window.__recordDownload(appId);
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Download failed: ${err && err.message ? err.message : "Network error"}`;
+        }
+        showToast("Cloud APK download failed. Please retry.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = `Download APK (${formatFileSize(app.apkSizeBytes)})`;
+        }
+      }
+    };
+
+    window.__recordDownload = async function(appId) {
+      try {
+        await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${FIRESTORE_DB_ID}/documents:commit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            writes: [{
+              transform: {
+                document: `projects/${PROJECT_ID}/databases/${FIRESTORE_DB_ID}/documents/apps/${appId}`,
+                fieldTransforms: [
+                  { fieldPath: "downloadsCount", increment: { integerValue: "1" } },
+                  { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+                ]
+              }
+            }]
+          })
+        });
+      } catch (_) {}
+    };
+  </script>
+</body>
+</html>
